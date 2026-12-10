@@ -17,6 +17,7 @@ import com.powsybl.dynawo.suppliers.PropertyBuilder;
 import com.powsybl.dynawo.suppliers.PropertyType;
 import com.powsybl.dynawo.suppliers.SetGroupType;
 import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfig;
+import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfigs;
 import com.powsybl.dynawo.suppliers.events.EventModelConfig;
 import com.powsybl.dynawo.xml.ParametersXml;
 import com.powsybl.iidm.network.Identifiable;
@@ -221,9 +222,9 @@ public class ParametersServiceImpl implements ParametersService {
     }
 
     @Override
-    public List<DynamicModelConfig> getDynamicModel(InputMapping inputMapping, Network network) {
+    public DynamicModelConfigs getDynamicModel(InputMapping inputMapping, Network network) {
         if (inputMapping == null) {
-            return Collections.emptyList();
+            return new DynamicModelConfigs(Collections.emptyList());
         }
 
         List<DynamicModelConfig> dynamicModel = new ArrayList<>();
@@ -259,7 +260,7 @@ public class ParametersServiceImpl implements ParametersService {
                         automaton.properties().stream().map(Utils::convertProperty).filter(Objects::nonNull).toList())
         ).toList());
 
-        return dynamicModel;
+        return new DynamicModelConfigs(dynamicModel);
     }
 
     private Stream<DynamicModelConfig> getDynamicModelConfigStream(Network network, EquipmentType equipmentType, Rule rule, Set<String> matchedEquipmentIdsOfCurrentType) {
@@ -308,7 +309,7 @@ public class ParametersServiceImpl implements ParametersService {
 
         // get mapping then generate dynamic model configs
         InputMapping inputMapping = dynamicMappingClient.getMapping(parametersInfos.getMappingId());
-        List<DynamicModelConfig> dynamicModel = getDynamicModel(inputMapping, network);
+        DynamicModelConfigs dynamicModel = getDynamicModel(inputMapping, network);
 
         return new DynamicSimulationParametersValues(dynamicModel, dynawoSimulationParameters);
     }
@@ -325,7 +326,7 @@ public class ParametersServiceImpl implements ParametersService {
     }
 
     @Override
-    public List<DynamicModelConfig> getDynamicModel(UUID mappingId, UUID networkUuid, String variantId) {
+    public DynamicModelConfigs getDynamicModel(UUID mappingId, UUID networkUuid, String variantId) {
         InputMapping inputMapping = dynamicMappingClient.getMapping(mappingId);
         Network network = getNetwork(networkUuid, variantId);
 

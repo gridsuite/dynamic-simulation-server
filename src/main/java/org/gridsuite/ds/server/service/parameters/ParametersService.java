@@ -7,7 +7,7 @@
 package org.gridsuite.ds.server.service.parameters;
 
 import com.powsybl.dynamicsimulation.DynamicSimulationParameters;
-import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfig;
+import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfigs;
 import com.powsybl.dynawo.suppliers.events.EventModelConfig;
 import com.powsybl.iidm.network.Network;
 import org.gridsuite.computation.dto.ReportInfos;
@@ -35,9 +35,9 @@ public interface ParametersService {
     DynamicSimulationRunContext createRunContext(UUID networkUuid, String variantId, String receiver, ReportInfos reportContext,
                                                  String userId, UUID parametersUuid, List<EventInfos> events, boolean debug);
 
-    List<DynamicModelConfig> getDynamicModel(InputMapping inputMapping, Network network);
+    DynamicModelConfigs getDynamicModel(InputMapping inputMapping, Network network);
 
-    List<DynamicModelConfig> getDynamicModel(UUID mappingId, UUID networkUuid, String variantId);
+    DynamicModelConfigs getDynamicModel(UUID mappingId, UUID networkUuid, String variantId);
 
     DynamicSimulationParametersValues getParametersValues(UUID parametersUuid, UUID networkUuid, String variantId);
 

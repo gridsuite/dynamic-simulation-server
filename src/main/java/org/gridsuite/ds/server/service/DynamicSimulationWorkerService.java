@@ -19,8 +19,8 @@ import com.powsybl.dynamicsimulation.groovy.OutputVariableGroovyExtension;
 import com.powsybl.dynawo.DumpFileParameters;
 import com.powsybl.dynawo.DynawoSimulationParameters;
 import com.powsybl.dynawo.DynawoSimulationProvider;
-import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfig;
 import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfigJsonUtils;
+import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfigs;
 import com.powsybl.dynawo.suppliers.dynamicmodels.DynawoModelsSupplier;
 import com.powsybl.dynawo.suppliers.events.DynawoEventModelsSupplier;
 import com.powsybl.dynawo.suppliers.events.EventModelConfig;
@@ -177,8 +177,8 @@ public class DynamicSimulationWorkerService extends AbstractWorkerService<Dynami
         // get mapping then generate dynamic model configs
         InputMapping inputMapping = dynamicMappingClient.getMapping(runContext.getMappingId());
         // at the moment T0 and T1 share the same dynamic model
-        List<DynamicModelConfig> t0DynamicModel = parametersService.getDynamicModel(inputMapping, runContext.getNetwork());
-        List<DynamicModelConfig> t1DynamicModel = parametersService.getDynamicModel(inputMapping, runContext.getNetwork());
+        DynamicModelConfigs t0DynamicModel = parametersService.getDynamicModel(inputMapping, runContext.getNetwork());
+        DynamicModelConfigs t1DynamicModel = parametersService.getDynamicModel(inputMapping, runContext.getNetwork());
         List<EventModelConfig> eventModel = parametersService.getEventModel(runContext.getEvents());
 
         // set start and stop times
@@ -214,7 +214,7 @@ public class DynamicSimulationWorkerService extends AbstractWorkerService<Dynami
     @Override
     public CompletableFuture<DynamicSimulationResult> getCompletableFuture(DynamicSimulationRunContext runContext, String provider, UUID resultUuid) {
 
-        DynamicModelsSupplier dynamicModelsSupplier = new DynawoModelsSupplier(runContext.getT0DynamicModelContent());
+        DynamicModelsSupplier dynamicModelsSupplier = new DynawoModelsSupplier(runContext.getT0DynamicModelContent().dynamicModelConfigList());
 
         EventModelsSupplier eventModelsSupplier = new DynawoEventModelsSupplier(runContext.getEventModelContent());
 
@@ -333,10 +333,10 @@ public class DynamicSimulationWorkerService extends AbstractWorkerService<Dynami
         return zippedJsonParameters;
     }
 
-    private byte[] zipDynamicModel(List<DynamicModelConfig> dynamicModelContent) {
+    private byte[] zipDynamicModel(DynamicModelConfigs dynamicModelContent) {
         byte[] zippedJsonDynamicModelContent;
         try {
-            // cannot use global shared object mapper for List<DynamicModelConfig> because the Deserializer/Serializer write as an object with "models" root
+            // cannot use global shared object mapper for DynamicModelConfigs because the Deserializer/Serializer write as an object with "models" root
             String jsonDynamicModelContent = DynamicModelConfigJsonUtils.createObjectMapper().writeValueAsString(dynamicModelContent);
             zippedJsonDynamicModelContent = Utils.zip(jsonDynamicModelContent);
         } catch (IOException e) {

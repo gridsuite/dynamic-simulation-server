@@ -159,7 +159,7 @@ class DynamicSimulationParametersControllerIEEE14Test {
         DynamicSimulationParametersValues parametersValues = objectMapper.readValue(resultParametersJson, DynamicSimulationParametersValues.class);
 
         // --- Verify --- //
-        Assertions.assertThat(parametersValues.getDynamicModel()).isNotEmpty();
+        Assertions.assertThat(parametersValues.getDynamicModel().dynamicModelConfigList()).isNotEmpty();
 
         Assertions.assertThat(parametersValues.getDynawoParameters().getModelParameters()).isNotEmpty();
         Assertions.assertThat(parametersValues.getDynawoParameters().getSolverParameters().getParameters()).isNotEmpty();
