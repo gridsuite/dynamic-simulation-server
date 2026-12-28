@@ -58,7 +58,7 @@ public abstract class AbstractSolverInfos implements SolverInfos {
     // Important note: must using @JsonProperty to precise property's name when serialize/deserialize
     // fields which begin by a minuscule following by a majuscule, for example 'hMxxx', otherwise jackson
     // mapper will serialize as 'hmxxx' by default
-    @JsonProperty("fNormTolAlg")
+    @Getter(onMethod_ = @JsonProperty("fNormTolAlg"))
     private double fNormTolAlg;
 
     private double initialAddTolAlg;
@@ -73,7 +73,7 @@ public abstract class AbstractSolverInfos implements SolverInfos {
 
     private int printFlAlg;
 
-    @JsonProperty("fNormTolAlgJ")
+    @Getter(onMethod_ = @JsonProperty("fNormTolAlgJ"))
     private double fNormTolAlgJ;
 
     private double initialAddTolAlgJ;
@@ -88,7 +88,7 @@ public abstract class AbstractSolverInfos implements SolverInfos {
 
     private int printFlAlgJ;
 
-    @JsonProperty("fNormTolAlgInit")
+    @Getter(onMethod_ = @JsonProperty("fNormTolAlgInit"))
     private double fNormTolAlgInit;
 
     private double initialAddTolAlgInit;
