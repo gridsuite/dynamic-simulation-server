@@ -48,20 +48,20 @@ public class SimSolverInfos extends AbstractSolverInfos {
     // Important note: must using @JsonProperty to precise property's name when serialize/deserialize
     // fields which begin by a minuscule following by a majuscule, for example 'hMxxx', otherwise jackson
     // mapper will serialize as 'hmxxx' by default
-    @JsonProperty(H_MIN)
+    @Getter(onMethod_ = @JsonProperty(H_MIN))
     private double hMin;
 
-    @JsonProperty(H_MAX)
+    @Getter(onMethod_ = @JsonProperty(H_MAX))
     private double hMax;
 
-    @JsonProperty(K_REDUCE_STEP)
+    @Getter(onMethod_ = @JsonProperty(K_REDUCE_STEP))
     private double kReduceStep;
 
     private int maxNewtonTry;
 
     private String linearSolverName;
 
-    @JsonProperty("fNormTol")
+    @Getter(onMethod_ = @JsonProperty("fNormTol"))
     private double fNormTol;
 
     private double initialAddTol;
