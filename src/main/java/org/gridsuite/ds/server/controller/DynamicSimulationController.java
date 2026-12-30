@@ -193,7 +193,7 @@ public class DynamicSimulationController {
     public ResponseEntity<List<DynamicModelConfig>> exportDynamicModel(@PathVariable("networkUuid") UUID networkUuid,
                                                                        @RequestParam(name = "variantId", required = false) String variantId,
                                                                        @RequestParam(name = "mappingId") UUID mappingId) {
-        List<DynamicModelConfig> dynamicModelConfigList = parametersService.getDynamicModel(mappingId, networkUuid, variantId);
+        List<DynamicModelConfig> dynamicModelConfigList = parametersService.getDynamicModel(mappingId, networkUuid, variantId).dynamicModelConfigList();
         return CollectionUtils.isNotEmpty(dynamicModelConfigList) ?
                 ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(dynamicModelConfigList) :
                 ResponseEntity.noContent().build();

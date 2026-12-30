@@ -7,7 +7,7 @@
 package org.gridsuite.ds.server.service.contexts;
 
 import com.powsybl.dynamicsimulation.DynamicSimulationParameters;
-import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfig;
+import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfigs;
 import com.powsybl.dynawo.suppliers.events.EventModelConfig;
 import lombok.Builder;
 import lombok.Getter;
@@ -35,8 +35,8 @@ public class DynamicSimulationRunContext extends AbstractComputationRunContext<D
 
     private Path workDir;
 
-    private List<DynamicModelConfig> t0DynamicModelContent;
-    private List<DynamicModelConfig> t1DynamicModelContent;
+    private DynamicModelConfigs t0DynamicModelContent;
+    private DynamicModelConfigs t1DynamicModelContent;
 
     private List<EventModelConfig> eventModelContent;
 

@@ -18,6 +18,7 @@ import com.powsybl.dynamicsimulation.json.DynamicSimulationResultDeserializer;
 import com.powsybl.dynawo.DynawoSimulationParameters.SolverType;
 import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfig;
 import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfigJsonUtils;
+import com.powsybl.dynawo.suppliers.dynamicmodels.DynamicModelConfigs;
 import com.powsybl.iidm.network.Importers;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.VariantManagerConstants;
@@ -283,7 +284,7 @@ class DynamicSimulationControllerIEEE14Test extends AbstractDynamicSimulationCon
 
         // export dynamic model in json and dump files to manual check
         ObjectMapper dynamicModelConfigObjectMapper = DynamicModelConfigJsonUtils.createObjectMapper();
-        List<DynamicModelConfig> dynamicModel = Utils.unzip(zippedDynamicModel, dynamicModelConfigObjectMapper, new TypeReference<>() { });
+        DynamicModelConfigs dynamicModel = Utils.unzip(zippedDynamicModel, dynamicModelConfigObjectMapper, new TypeReference<>() { });
         String jsonDynamicModel = dynamicModelConfigObjectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(dynamicModel);
         FileUtils.writeBytesToFile(this, outputDir + RESOURCE_PATH_DELIMITER + "dynamicModel.json", jsonDynamicModel.getBytes());
 
