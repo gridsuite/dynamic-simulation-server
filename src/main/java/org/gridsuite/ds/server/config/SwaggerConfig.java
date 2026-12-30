@@ -6,7 +6,6 @@
  */
 package org.gridsuite.ds.server.config;
 
-import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.core.jackson.ModelResolver;
 import io.swagger.v3.oas.models.OpenAPI;
@@ -34,13 +33,6 @@ public class SwaggerConfig {
     // Verify naming behavior with Jackson 3 and remove this configuration if no longer needed.
     @Bean
     public ModelResolver swaggerModelResolver(ObjectMapper objectMapper) {
-
-        ObjectMapper swaggerMapper = objectMapper.copy();
-
-        swaggerMapper.enable(
-                MapperFeature.FIX_FIELD_NAME_UPPER_CASE_PREFIX
-        );
-
-        return new ModelResolver(swaggerMapper);
+        return new ModelResolver(objectMapper);
     }
 }
