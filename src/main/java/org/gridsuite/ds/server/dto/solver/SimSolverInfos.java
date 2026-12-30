@@ -7,7 +7,6 @@
 
 package org.gridsuite.ds.server.dto.solver;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -45,23 +44,16 @@ public class SimSolverInfos extends AbstractSolverInfos {
     public static final String MINIMUM_MODE_CHANGE_TYPE_FOR_ALGEBRAIC_RESTORATION = "minimumModeChangeTypeForAlgebraicRestoration";
     public static final String MINIMUM_MODE_CHANGE_TYPE_FOR_ALGEBRAIC_RESTORATION_INIT = "minimumModeChangeTypeForAlgebraicRestorationInit";
 
-    // Important note: must using @JsonProperty to precise property's name when serialize/deserialize
-    // fields which begin by a minuscule following by a majuscule, for example 'hMxxx', otherwise jackson
-    // mapper will serialize as 'hmxxx' by default
-    @Getter(onMethod_ = @JsonProperty(H_MIN))
     private double hMin;
 
-    @Getter(onMethod_ = @JsonProperty(H_MAX))
     private double hMax;
 
-    @Getter(onMethod_ = @JsonProperty(K_REDUCE_STEP))
     private double kReduceStep;
 
     private int maxNewtonTry;
 
     private String linearSolverName;
 
-    @Getter(onMethod_ = @JsonProperty("fNormTol"))
     private double fNormTol;
 
     private double initialAddTol;

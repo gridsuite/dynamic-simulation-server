@@ -51,7 +51,11 @@ public class RestClientConfig {
     private ObjectMapper createObjectMapper() {
         var objectMapper = Jackson2ObjectMapperBuilder.json()
                 .featuresToDisable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-                .featuresToEnable(MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS)
+                .featuresToEnable(
+                        MapperFeature.ACCEPT_CASE_INSENSITIVE_ENUMS,
+                        // Keep exact field names like 'fNormTol', 'hMin' instead of 'fnormTol', 'hmin'.
+                        // Verify naming behavior with Jackson 3 and remove this configuration if no longer needed.
+                        MapperFeature.FIX_FIELD_NAME_UPPER_CASE_PREFIX)
                 .build();
         objectMapper.registerModule(new DynamicSimulationParametersJsonModule());
         objectMapper.registerModule(new ReportNodeJsonModule());

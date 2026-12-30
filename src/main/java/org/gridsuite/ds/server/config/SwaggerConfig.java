@@ -6,6 +6,9 @@
  */
 package org.gridsuite.ds.server.config;
 
+import com.fasterxml.jackson.databind.MapperFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.core.jackson.ModelResolver;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import org.gridsuite.ds.server.DynamicSimulationApi;
@@ -25,5 +28,19 @@ public class SwaggerConfig {
                         .title("Dynamic Simulation Server API")
                         .description("This is the documentation of the Dynamic-Simulation REST API")
                         .version(DynamicSimulationApi.API_VERSION));
+    }
+
+    // Keep exact field names like 'fNormTol', 'hMin' instead of 'fnormTol', 'hmin'.
+    // Verify naming behavior with Jackson 3 and remove this configuration if no longer needed.
+    @Bean
+    public ModelResolver swaggerModelResolver(ObjectMapper objectMapper) {
+
+        ObjectMapper swaggerMapper = objectMapper.copy();
+
+        swaggerMapper.enable(
+                MapperFeature.FIX_FIELD_NAME_UPPER_CASE_PREFIX
+        );
+
+        return new ModelResolver(swaggerMapper);
     }
 }
