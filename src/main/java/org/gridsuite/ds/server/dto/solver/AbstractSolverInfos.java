@@ -7,7 +7,6 @@
 
 package org.gridsuite.ds.server.dto.solver;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.powsybl.dynawo.DynawoSimulationParameters.SolverType;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -55,10 +54,6 @@ public abstract class AbstractSolverInfos implements SolverInfos {
     private UUID id;
     private SolverType type;
 
-    // Important note: must using @JsonProperty to precise property's name when serialize/deserialize
-    // fields which begin by a minuscule following by a majuscule, for example 'hMxxx', otherwise jackson
-    // mapper will serialize as 'hmxxx' by default
-    @JsonProperty("fNormTolAlg")
     private double fNormTolAlg;
 
     private double initialAddTolAlg;
@@ -73,7 +68,6 @@ public abstract class AbstractSolverInfos implements SolverInfos {
 
     private int printFlAlg;
 
-    @JsonProperty("fNormTolAlgJ")
     private double fNormTolAlgJ;
 
     private double initialAddTolAlgJ;
@@ -88,7 +82,6 @@ public abstract class AbstractSolverInfos implements SolverInfos {
 
     private int printFlAlgJ;
 
-    @JsonProperty("fNormTolAlgInit")
     private double fNormTolAlgInit;
 
     private double initialAddTolAlgInit;
